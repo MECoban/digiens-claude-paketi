@@ -1,0 +1,284 @@
+/* ÇEKİRDEK — her sürümde aynen bulunur. Sürüm, bu dosyanın ALTINA kendi kurallarını ekler ve :root değerlerini değiştirir.
+   Kural: hareketle ilgili her gizleme ve sabitleme "html.ud-js" altında durur.
+   JavaScript çalışmazsa ya da cihazda "hareketi azalt" açıksa sayfa düz, okunur hâliyle kalır. */
+
+:root {
+  --ud-zemin: #ffffff;
+  --ud-murekkep: #111111;
+  --ud-soluk: #6b6b6b;
+  --ud-cizgi: rgba(17, 17, 17, 0.16);
+  --ud-koyu: #111111;      /* koyu sahnelerin zemini */
+  --ud-acik: #ffffff;      /* koyu sahnelerin üstündeki yazı */
+  --ud-vurgu: #111111;     /* düğme zemini; sürüm değiştirir */
+  --ud-vurgu-yazi: #ffffff;
+  --ud-bas: Georgia, serif;                 /* başlık yazı tipi; sürüm değiştirir */
+  --ud-govde: system-ui, sans-serif;        /* gövde yazı tipi; sürüm değiştirir */
+  --ud-kenar: clamp(20px, 4.4vw, 72px);
+  --ud-yumusak: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --ud-vh: 100vh;          /* hareket dosyası gerçek ekran yüksekliğini piksel olarak yazar */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ud-zemin); color: var(--ud-murekkep); font-family: var(--ud-govde); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+/* width/height özelliği yazılı görselde yükseklik sabit kalmasın (telefonda dev görsel hatası) */
+img, video, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.ud-gorunmez { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Düğme ve bağlantı ---------- */
+.ud-dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; background: var(--ud-vurgu); color: var(--ud-vurgu-yazi); border: 1px solid var(--ud-vurgu); font: 500 15px/1 var(--ud-govde); text-decoration: none; cursor: pointer; }
+.ud-bag { font: 500 15px/1.3 var(--ud-govde); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+
+/* ---------- Üst çubuk ----------
+   Hareket kapalıyken sayfanın başında durur; yalnız hareket açıkken ekrana sabitlenir.
+   Hareket dosyası iki sınıf yönetir: ud-ust--zemin (altında açık zemin var) ve ud-ust--gizli (aşağı kaydırılıyor). */
+.ud-ust { position: absolute; z-index: 60; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--ud-kenar); color: var(--ud-murekkep); transition: color 0.4s var(--ud-yumusak), background 0.4s var(--ud-yumusak), transform 0.5s var(--ud-yumusak); }
+html.ud-js .ud-ust { position: fixed; }
+.ud-ust--koyuda { color: var(--ud-acik); }                 /* açılışı koyu olan sürüm bu sınıfı HTML'de verir */
+.ud-ust--zemin { color: var(--ud-murekkep); background: var(--ud-zemin); }
+.ud-ust--koyuzemin { background: var(--ud-koyu); }           /* sayfanın ortasındaki koyu bölümlerde çubuk yazıya binmesin */
+.ud-ust--gizli { transform: translateY(-110%); }
+.ud-ust__ad { font: 400 22px/1.05 var(--ud-bas); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+.ud-ust__menu { display: flex; gap: 28px; font-size: 14.5px; }
+.ud-ust__menu a { text-decoration: none; }
+.ud-ust__cagri { flex: none; white-space: nowrap; font: 500 14.5px/1 var(--ud-govde); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+@media (max-width: 860px) { .ud-ust__menu { display: none; } .ud-ust { gap: 12px; } }
+@media (max-width: 400px) { .ud-ust__ad { font-size: 19px; } }
+
+/* ---------- Görünce çalışan küçük hareketler (isteğe bağlı) ---------- */
+.ud-s { display: block; }
+html.ud-js [data-ud="satir"].ud-bolundu { display: flex; flex-direction: column; }
+html.ud-js [data-ud="satir"] .ud-s { display: block; overflow: hidden; padding: 0.26em 0 0.2em; margin: -0.26em 0 -0.2em; }
+html.ud-js [data-ud="satir"] .ud-s > span { display: block; transform: translateY(140%); transition: transform 1.1s var(--ud-yumusak); transition-delay: calc(var(--i, 0) * 0.09s); }
+html.ud-js [data-ud="satir"].ud-gor .ud-s > span { transform: none; }
+html.ud-js [data-ud="satir"]:not(.ud-bolundu) { opacity: 0; }
+html.ud-js [data-ud="belir"] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ud-yumusak), transform 0.9s var(--ud-yumusak); transition-delay: calc(var(--i, 0) * 0.08s); }
+html.ud-js [data-ud="belir"].ud-gor { opacity: 1; transform: none; }
+/* perde: kırpma içteki öğeye yazılır; öğenin kendisi kırpılırsa görünürlük gözcüsü onu hiç görmez */
+[data-ud="perde"] { overflow: hidden; }
+html.ud-js [data-ud="perde"] > * { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ud-yumusak); }
+html.ud-js [data-ud="perde"].ud-gor > * { clip-path: inset(0 0 0 0); }
+
+/* ---------- İnce çizgili liste: saatler, adres, sık sorulanlar ---------- */
+.ud-liste { border-top: 1px solid var(--ud-cizgi); }
+.ud-satir { border-bottom: 1px solid var(--ud-cizgi); }
+.ud-satir summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; gap: 18px; align-items: baseline; padding: 22px 0; font: 400 clamp(20px, 2.2vw, 30px)/1.2 var(--ud-bas); }
+.ud-satir summary::-webkit-details-marker { display: none; }
+.ud-satir summary span:nth-child(2) { font: 400 15px/1 var(--ud-govde); color: var(--ud-soluk); white-space: nowrap; }
+.ud-satir summary::after { content: "+"; font: 300 22px/1 var(--ud-govde); text-align: right; transition: transform 0.4s var(--ud-yumusak); }
+.ud-satir[open] summary::after { transform: rotate(45deg); }
+.ud-satir p { padding: 0 0 24px; max-width: 54ch; color: var(--ud-soluk); }
+.ud-satir--duz { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: baseline; padding: 22px 0; font: 400 clamp(20px, 2.2vw, 30px)/1.2 var(--ud-bas); }
+.ud-satir--duz span:last-child { font: 400 15px/1.3 var(--ud-govde); color: var(--ud-soluk); text-align: right; }
+.ud-satir--duz { grid-template-columns: minmax(0, 1fr) auto; }
+/* Bölünemeyen uzun kelime (e-posta, web adresi, uzun fiyat yazısı) hiçbir yerde sayfayı yana taşırmasın:
+   kelime gerekirse ortasından bölünür, ızgara sütunları içeriğinden dar olabilir. */
+body { overflow-wrap: break-word; }
+.ud-bolum > *, .ud-liste, .ud-satir > *, .ud-secenek > *, .ud-sozler > *, .ud-sutunlar > * { min-width: 0; }
+.ud-bolum__not, .ud-secenek strong, a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* Bölünemeyen uzun değer (e-posta, web adresi) dar telefonda satırı taşırmasın */
+.ud-satir--duz span, .ud-satir summary span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .ud-satir summary { grid-template-columns: minmax(0, 1fr) 22px; }
+  .ud-satir summary span:nth-child(2) { grid-column: 1; grid-row: 2; white-space: normal; }
+  .ud-satir summary::after { grid-column: 2; grid-row: 1; }
+  .ud-satir--duz { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+}
+
+/* ---------- Form: var olan formlar aynen taşınır, kit yalnız görünüm verir ---------- */
+main form { display: grid; gap: 18px; max-width: 560px; }
+main label { display: grid; gap: 8px; font: 500 14.5px/1.3 var(--ud-govde); }
+main input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), main select, main textarea { width: 100%; min-height: 48px; padding: 12px 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: 400 17px/1.4 var(--ud-govde); }
+main textarea { min-height: 120px; resize: vertical; }
+main form button, main input[type="submit"] { justify-self: start; min-height: 48px; padding: 0 26px; border: 1px solid var(--ud-vurgu); border-radius: 0; cursor: pointer; background: var(--ud-vurgu); color: var(--ud-vurgu-yazi); font: 500 15px/1 var(--ud-govde); }
+main label:has(input[type="checkbox"]), main label:has(input[type="radio"]) { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; }
+main input[type="checkbox"], main input[type="radio"] { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ud-vurgu); }
+
+/* ---------- Alt bilgi ---------- */
+.ud-alt { padding: 56px var(--ud-kenar) 44px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; font-size: 14.5px; }
+/* Uzun e-posta ya da adres dar telefonda sütunu taşırmasın */
+.ud-alt > * { min-width: 0; }
+.ud-alt a, .ud-alt span, .ud-alt__ad { overflow-wrap: anywhere; }
+.ud-alt__ad { font: 400 28px/1 var(--ud-bas); }
+.ud-alt h4 { margin: 0 0 12px; font: 500 13px/1.3 var(--ud-govde); color: var(--ud-soluk); }
+.ud-alt a { text-decoration: none; display: block; padding: 3px 0; }
+.ud-alt div:not(.ud-alt__not) > span { display: block; padding: 3px 0; }
+.ud-alt__not { grid-column: 1 / -1; border-top: 1px solid var(--ud-cizgi); padding-top: 18px; color: var(--ud-soluk); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+@media (max-width: 860px) { .ud-alt { grid-template-columns: 1fr 1fr; } .ud-alt > :first-child { grid-column: 1 / -1; } }
+
+/* ---------- Telefonda sabit ulaşım çubuğu ---------- */
+.ud-cubuk { display: none; }
+@media (max-width: 860px) {
+  .ud-cubuk { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--ud-koyu); color: var(--ud-acik); padding-bottom: env(safe-area-inset-bottom); }
+  .ud-cubuk a { min-height: 56px; display: grid; place-items: center; text-decoration: none; font: 500 15px/1 var(--ud-govde); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .ud-cubuk a:first-child { border-left: 0; }
+  body:has(.ud-cubuk) { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  /* Çubuk, tam ekran sahnelerin altındaki düğmeleri örtmesin: sürüm bu değişkeni alt boşluğuna ekler */
+  body:has(.ud-cubuk) { --ud-cubuk-payi: calc(56px + env(safe-area-inset-bottom)); }
+}
+
+/* Dev başlıkta uzun kelime (ör. 18 harfli) dar telefonda sayfayı yana taşırmasın: sığmayan kelime bölünür */
+h1, h2, h3 { overflow-wrap: anywhere; }
+
+/* ================= SÜRÜMÜN KENDİ KURALLARI BU SATIRIN ALTINA ================= */
+
+/* ================= SÜRÜM 06 — SABİT =================
+   İmza an: sayfa iki sütundur. Sol sütun ekranda sabit durur, sağ sütun akar.
+   Sol sütundaki işaret çizgisi o an ekranda olan bölümün bağlantısına kayar;
+   ekranın ortasından geçen satır etkin olur ve fotoğrafı sol alttaki çerçevede belirir.
+   Tek zemin (lacivert), tek açık renk. Başka renk yok. */
+:root {
+  color-scheme: dark;
+  --ud-zemin: #14213d; --ud-murekkep: #e8ecf3; --ud-soluk: rgba(232, 236, 243, 0.62); --ud-cizgi: rgba(232, 236, 243, 0.18);
+  --ud-koyu: #14213d; --ud-acik: #e8ecf3; --ud-vurgu: #e8ecf3; --ud-vurgu-yazi: #14213d;
+  --ud-bas: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --ud-govde: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ud-ic: clamp(24px, 4vw, 64px);      /* sağ sütunun sol iç kenarı */
+  --ud-yon-boy: 34px;                   /* bir yön bağlantısının yüksekliği; işaret çizgisi de bu boydadır */
+}
+::selection { background: var(--ud-acik); color: var(--ud-koyu); }
+h1, h2, h3 { font-family: var(--ud-bas); font-weight: 500; letter-spacing: -0.02em; }
+.ud-bag { border-bottom-color: var(--ud-soluk); }
+
+/* ---------- Üst çubuk: yalnız telefonda ve yalnız hareket açıkken ----------
+   Geniş ekranda sol sütun onun işini görür. Telefonda sayfanın başında ad zaten büyük yazılıdır;
+   çubuk ancak aşağı inilip yukarı dönülünce gelir. */
+.ud-ust { display: none; }
+.ud-ust__ad { font: 600 18px/1.1 var(--ud-bas); letter-spacing: -0.02em; }
+.ud-ust__cagri { border: 0; padding: 11px 16px; background: var(--ud-vurgu); color: var(--ud-vurgu-yazi); }
+@media (max-width: 860px) {
+  html.ud-js .ud-ust { display: flex; padding: 10px var(--ud-kenar); background: var(--ud-koyu); color: var(--ud-acik); border-bottom: 1px solid var(--ud-cizgi); }
+  html.ud-js .ud-ust:not(.ud-ust--koyuzemin) { transform: translateY(-110%); }
+}
+
+/* ---------- İki sütun ---------- */
+.ud-sag { min-width: 0; }
+.ud-sag > * { max-width: 1120px; }      /* çok geniş ekranda satırlar dağılmasın */
+.ud-sol { display: flex; flex-direction: column; padding: clamp(40px, 11vw, 60px) var(--ud-kenar) 36px; }
+.ud-sol__kimlik { display: grid; gap: 18px; justify-items: start; padding-bottom: 34px; }
+.ud-sol__ad { max-width: 100%; font: 600 clamp(40px, 4.4vw, 68px)/1.06 var(--ud-bas); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.ud-sol__ad a { text-decoration: none; }
+.ud-sol__aciklama { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; max-width: 30ch; }
+.ud-sol__dugmeler { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding-top: 6px; }
+
+/* Yön: bölüm bağlantıları. Düz hâlinde sade bir bağlantı listesidir. */
+.ud-yon { position: relative; display: grid; border-left: 1px solid var(--ud-cizgi); }
+.ud-yon a { display: block; height: var(--ud-yon-boy); padding-left: 18px; font: 400 15.5px/var(--ud-yon-boy) var(--ud-govde); text-decoration: none; opacity: 0.62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 0.4s var(--ud-yumusak); }
+.ud-yon a:hover, .ud-yon a:focus-visible { opacity: 1; }
+.ud-yon__isaret { display: none; }
+.ud-cerceve { display: none; }
+
+@media (max-width: 860px) {
+  :root { --ud-ic: var(--ud-kenar); }
+  .ud-sol__ad { font-size: clamp(40px, 13vw, 64px); }
+  .ud-sol__aciklama { font-size: 18px; }
+  /* Telefonda yön, satır içi küçük bir içindekiler dizisidir */
+  .ud-yon { display: flex; flex-wrap: wrap; gap: 0 22px; border-left: 0; border-top: 1px solid var(--ud-cizgi); padding-top: 6px; }
+  .ud-yon a { height: 44px; line-height: 44px; padding-left: 0; opacity: 1; }
+}
+@media (min-width: 861px) {
+  .ud-iki { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: start; }
+  .ud-sol { padding: clamp(28px, 5.5vh, 44px) clamp(24px, 3vw, 44px) clamp(28px, 5.5vh, 40px) var(--ud-kenar); }
+  .ud-sag { border-left: 1px solid var(--ud-cizgi); }
+}
+/* JavaScript yokken de sol sütun yerinde kalır: bu bir gizleme değil, kendi boyunda yapışan düz bir bloktur.
+   Kısa ekranda (içerik sığmayabilir) yapışmaz. Hareket açıkken kararı ölçerek hareket dosyası verir. */
+@media (min-width: 861px) and (min-height: 680px) { .ud-sol { position: sticky; top: 0; } }
+html.ud-js .ud-iki--sabit .ud-sol { position: sticky; top: 0; height: var(--ud-vh); }
+/* Kısa ekranda (dizüstü) sol sütun sıkışır: çerçeveye yer kalsın */
+@media (min-width: 861px) and (max-height: 800px) {
+  :root { --ud-yon-boy: 30px; }
+  .ud-sol__kimlik { gap: 14px; padding-bottom: 24px; }
+  .ud-yon a { font-size: 15px; }
+}
+html.ud-js .ud-iki--sabit .ud-yon { margin-top: auto; }
+html.ud-js .ud-iki--duz .ud-sol { position: static; }
+
+/* İşaret çizgisi: etkin bölümün bağlantısına kayar */
+html.ud-js .ud-iki--sabit .ud-yon__isaret { display: block; position: absolute; left: -1px; top: 0; width: 2px; height: var(--ud-yon-boy); background: var(--ud-acik); opacity: 0; transform: translate3d(0, var(--ud-yon-y, 0px), 0); transition: transform 0.6s var(--ud-yumusak), opacity 0.4s var(--ud-yumusak); }
+html.ud-js .ud-iki--sabit .ud-yon--var .ud-yon__isaret { opacity: 1; }
+html.ud-js .ud-iki--sabit .ud-yon a.ud-etkin { opacity: 1; }
+
+/* Çerçeve: hareket dosyası kurar. Satır fotoğraflarının kopyaları üst üste durur, yalnız etkin olan görünür.
+   Çerçeve açıkken satırların kendi fotoğrafları saklanır; kapalıyken (JavaScript yok, telefon, sığmıyor) satırda düz görünürler. */
+html.ud-js .ud-iki--cerceve .ud-cerceve { display: block; position: relative; flex: 1 1 0; min-height: 150px; max-height: 24vw; margin-top: 22px; overflow: hidden; opacity: 0; transition: opacity 0.9s var(--ud-yumusak); }
+html.ud-js.ud-hazir .ud-iki--cerceve .ud-cerceve { opacity: 1; }
+.ud-cerceve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.6s var(--ud-yumusak) 0.25s, transform 0s linear 0.9s; }
+.ud-cerceve img.ud-etkin { z-index: 1; opacity: 1; transform: none; transition: opacity 0.6s var(--ud-yumusak), transform 1.4s var(--ud-yumusak); }
+html.ud-js .ud-iki--cerceve .ud-sira figure, html.ud-js .ud-iki--cerceve .ud-acilis figure { display: none; }
+
+/* ---------- Açılış: sağ sütunun başı. Ana başlık ve işletmeyi anlatan cümle. ---------- */
+.ud-acilis { display: flex; flex-direction: column; gap: 24px; padding: clamp(28px, 5.5vh, 44px) var(--ud-kenar) clamp(36px, 7vh, 64px) var(--ud-ic); }
+.ud-acilis__ust { color: var(--ud-soluk); font-size: 15px; }
+.ud-acilis__alt { display: grid; gap: clamp(18px, 2.4vw, 30px); }
+.ud-acilis h1 { font-size: clamp(34px, 4.7vw, 78px); line-height: 1.05; letter-spacing: -0.03em; max-width: 16ch; text-wrap: balance; }
+.ud-acilis__cumle { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.42; max-width: 36ch; color: var(--ud-soluk); }
+.ud-acilis figure { overflow: hidden; aspect-ratio: 3 / 2; max-width: 680px; }
+.ud-acilis figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 861px) {
+  .ud-acilis { min-height: calc(var(--ud-vh) * 0.8); }
+  .ud-acilis__alt { margin-top: auto; }
+}
+@media (max-width: 860px) { .ud-acilis { border-top: 1px solid var(--ud-cizgi); padding-top: 28px; padding-bottom: 44px; } }
+
+/* ---------- Bölüm: sağ sütunda ince çizgili bir çizelge gibi akar ---------- */
+/* Çizgi hep üsttedir: her başlığın ve her satırın üstünde bir çizgi, altında boşluk. Alt çizgi yok (iki çizgi arasında boş şerit kalmasın). */
+.ud-bolum { padding: clamp(36px, 6vh, 64px) var(--ud-kenar) clamp(20px, 4vh, 44px) var(--ud-ic); }
+/* Yön bağlantısına tıklanınca bölüm, ilk satırı okuma çizgisine (ekran boyunun %38'i, surum.js) denk gelecek yükseklikte durur */
+@media (min-width: 861px) { .ud-bolum { scroll-margin-top: max(24px, calc(var(--ud-vh) * 0.38 - 200px)); } }
+.ud-bolum > h2 { border-top: 1px solid var(--ud-cizgi); padding: 20px 0 clamp(28px, 4.5vh, 44px); font-size: clamp(21px, 1.9vw, 27px); line-height: 1.15; }
+.ud-bolum__not { max-width: 44ch; color: var(--ud-soluk); }
+.ud-bolum__not + .ud-bolum__not { margin-top: 6px; }
+.ud-bolum__not + .ud-liste, .ud-bolum__not + form, .ud-liste + form { margin-top: 30px; }
+
+/* Satır (imza): hizmet, ürün ya da hikâye paragrafı. Fotoğrafı varsa düz hâlinde satırın yanında durur. */
+.ud-sira { position: relative; display: flex; align-items: flex-start; gap: clamp(20px, 3vw, 40px); padding: clamp(26px, 5vh, 48px) 0 clamp(30px, 6vh, 60px); border-top: 1px solid var(--ud-cizgi); }
+.ud-sira__yazi { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; align-items: baseline; }
+.ud-sira h3 { font-size: clamp(30px, 3.9vw, 58px); line-height: 1.08; letter-spacing: -0.025em; overflow-wrap: break-word; }
+.ud-sira__yazi > span { font-size: 16px; white-space: nowrap; }
+.ud-sira p { grid-column: 1 / -1; max-width: 44ch; color: var(--ud-soluk); }
+.ud-sira figure { flex: none; width: clamp(150px, 15vw, 230px); aspect-ratio: 3 / 2; overflow: hidden; }
+.ud-sira figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) {
+  .ud-sira { flex-direction: column; align-items: stretch; }
+  .ud-sira__yazi { flex: none; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ud-sira__yazi > span { white-space: normal; }
+  .ud-sira figure { width: 100%; }
+}
+/* Etkin satır: başlığı tam renge döner, üst çizgisi soldan sağa çizilir */
+html.ud-js .ud-iki--sabit .ud-sira h3 { opacity: 0.5; transition: opacity 0.5s var(--ud-yumusak); }
+html.ud-js .ud-iki--sabit .ud-sira.ud-etkin h3 { opacity: 1; }
+html.ud-js .ud-iki--sabit .ud-sira::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ud-acik); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--ud-yumusak); }
+html.ud-js .ud-iki--sabit .ud-sira.ud-etkin::before { transform: scaleX(1); }
+
+/* Seçenekler: fiyatlar, paketler */
+.ud-secenek { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 22px 0 24px; border-top: 1px solid var(--ud-cizgi); }
+.ud-secenek h3 { font-size: clamp(22px, 2.5vw, 36px); line-height: 1.15; }
+.ud-secenek strong { font: 500 clamp(21px, 2vw, 27px)/1.15 var(--ud-bas); letter-spacing: -0.02em; white-space: nowrap; }
+.ud-secenek p { grid-column: 1 / -1; max-width: 44ch; color: var(--ud-soluk); }
+
+/* Yorumlar */
+.ud-soz { display: grid; gap: 14px; padding: 26px 0 28px; border-top: 1px solid var(--ud-cizgi); }
+.ud-soz blockquote { font-size: clamp(19px, 1.8vw, 25px); line-height: 1.34; letter-spacing: -0.01em; max-width: 38ch; }
+.ud-soz figcaption { font-size: 15px; color: var(--ud-soluk); }
+
+/* Liste (çekirdek): sağ sütun dar olduğu için yazı bir boy küçülür */
+.ud-satir summary, .ud-satir--duz { font-size: clamp(19px, 1.8vw, 25px); padding: 20px 0; }
+.ud-liste > .ud-satir:last-child { border-bottom: 0; }
+
+/* ---------- Kapanış ve alt bilgi: sağ sütunun sonu ---------- */
+.ud-kapanis { margin: 0 var(--ud-kenar) 0 var(--ud-ic); border-top: 1px solid var(--ud-cizgi); padding: clamp(52px, 9vh, 104px) 0 clamp(60px, 11vh, 120px); display: grid; gap: 26px; justify-items: start; }
+.ud-kapanis h2 { font-size: clamp(38px, 5.6vw, 92px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance; }
+.ud-kapanis p { max-width: 42ch; color: var(--ud-soluk); }
+.ud-kapanis .ud-dugme { min-height: 56px; padding: 0 32px; font-size: 16px; }
+.ud-alt { margin: 0 var(--ud-kenar) 0 var(--ud-ic); padding: 36px 0 32px; border-top: 1px solid var(--ud-cizgi); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.ud-alt a, .ud-alt span { overflow-wrap: break-word; }
+@media (max-width: 860px) { .ud-alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Telefon çubuğu: sayfa baştan sona koyu olduğu için çubuk açık renkte durur */
+@media (max-width: 860px) {
+  .ud-cubuk { background: var(--ud-acik); color: var(--ud-koyu); }
+  .ud-cubuk a { border-left-color: rgba(20, 33, 61, 0.22); }
+}

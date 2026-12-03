@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[[İşletme adı]] | [[Yer ya da iş]]</title>
+<meta name="description" content="[[Tek cümle tanıtım]]">
+<!-- Bu satır aynen kalır: hareketi açar, 3,5 saniyede kurulamazsa kapatır -->
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ud-js');setTimeout(function(){if(!window.__udHazir)document.documentElement.classList.remove('ud-js')},3500)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500&display=swap">
+<link rel="stylesheet" href="ud/lenis.css">
+<link rel="stylesheet" href="ud/ud.css">
+</head>
+<body>
+<!-- GENEL KURALLAR (bu sürüme özel)
+     1. Başlıklar ve şerit yazıları ekranda BÜYÜK HARF görünür; bunu stil dosyası yapar. Metni buraya olağan yaz
+        ("Közde sebzeler"), elle büyük harfe çevirme. <html lang="tr"> aynen kalır: i harfi İ olarak büyür.
+     2. Sayfanın olağan zemini yeşildir. Yeşil bölüme data-ud-koyu yazılır. Açık bölüme ud-krem sınıfı yazılır.
+        İkisi aynı bölümde birlikte durmaz. Aşağıdaki bölümlerde hangisinin olduğu hazır yazılı; bölüm silsen de değiştirme.
+     3. ŞERİT kalıbı (div.ud-serit) sayfada 2 ya da 3 kez kullanılır: açılışın hemen altında (şart), ortada ve kapanışta.
+        Şerit metni UYDURULMAZ. İçine yalnız şunlar girer: hizmet ya da ürün adları, işletme adı, bölüm başlığı, kapanış başlığı. -->
+
+<!-- ÜST ÇUBUK: en çok 4 bağlantı; her biri sayfadaki bir bölümün id değerine gider. ud-ust--koyuda sınıfı aynen kalır. -->
+<header class="ud-ust ud-ust--koyuda">
+  <a class="ud-ust__ad" href="#ust">[[İşletme adı]]</a>
+  <nav class="ud-ust__menu" aria-label="Sayfa">
+    <a href="#[[id]]">[[Bölüm]]</a><a href="#[[id]]">[[Bölüm]]</a><a href="#[[id]]">[[Bölüm]]</a>
+  </nav>
+  <a class="ud-ust__cagri" href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a>
+</header>
+
+<main id="ust">
+<!-- AÇILIŞ: yalnız yazı. Bu sürümde açılışa fotoğraf KONMAZ; ilk fotoğraf hemen alttaki şeride girer.
+     Ana çağrının gerçek hedefi yoksa düğmeyi sil; ikinci bağlantı kalabilir. -->
+<section class="ud-acilis" data-ud-koyu>
+  <p class="ud-acilis__ust" data-ud="belir" data-ud-acilis>[[Yer ya da kısa bilgi; yoksa bu satırı sil]]</p>
+  <h1 data-ud="satir" data-ud-acilis>[[Ana başlık: en çok 9 kelime]]</h1>
+  <div class="ud-acilis__alt" data-ud="belir" data-ud-acilis>
+    <p class="ud-acilis__aciklama">[[Tek cümle açıklama: en çok 20 kelime]]</p>
+    <div class="ud-acilis__dugmeler">
+      <a class="ud-dugme" href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a>
+      <a class="ud-bag" href="#[[id]]">[[İkinci bağlantı; yoksa sil]]</a>
+    </div>
+  </div>
+</section>
+
+<!-- AÇILIŞ ŞERİDİ (imza bölüm, şart): açılışın HEMEN altında durur, araya başka bölüm girmez.
+     Satır (p.ud-serit__satir): 2 ya da 3 tane. Her satırın içinde bir ya da birkaç <span>, her span bir ad (en çok 4 kelime).
+       Adı bir kez yaz; yan yana çoğaltmayı hareket dosyası yapar.
+       2 hizmet: 2 satır, her satırda bir ad.   3 hizmet: 3 satır, her satırda bir ad.
+       4-6 hizmet: adlar sırayla 2 ya da 3 satıra bölünür, her satırda 2 span.   6'dan fazla hizmet: ilk 6 ad girer.
+       Hizmet ya da ürün adı yoksa: 2 satır, ikisinde de işletme adı; ikinci satıra ud-serit__satir--yanki sınıfı ve aria-hidden="true" yaz
+       (aynı metni yineleyen satır hareket kapalıyken gizlenir, metin iki kez okunmaz).
+     Fotoğraf (figure.ud-serit__foto): 0, 1 ya da 2 tane; iki satırın ARASINA yazılır, ilk satırdan önce ya da son satırdan sonra durmaz.
+       İki fotoğraf yalnız 3 satırlı şeritte olur: ilki 1. ve 2. satırın arasında, ikincisi (ud-serit__foto--sol sınıfıyla) 2. ve 3. satırın arasında.
+       Üstünden açık renkli dev harfler geçer: koyu ya da orta tonlu, ayrıntısı bol fotoğraf seç; beyaz zeminli ürün fotoğrafı koyma.
+       Fotoğraf yoksa figure bloğunu sil; şerit tek başına tamdır. -->
+<div class="ud-serit" data-ud-koyu>
+  <p class="ud-serit__satir"><span>[[Hizmet ya da ürün adı]]</span></p>
+  <figure class="ud-serit__foto" data-ud="perde">
+    <img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" alt="[[Fotoğrafta görünen]]">
+  </figure>
+  <p class="ud-serit__satir"><span>[[Hizmet ya da ürün adı]]</span></p>
+  <p class="ud-serit__satir"><span>[[Hizmet ya da ürün adı]]</span></p>
+</div>
+
+<!-- TEK CÜMLE: işletmeyi anlatan cümle, en çok 25 kelime. Yoksa bölümü sil. Açık bölüm. -->
+<section class="ud-cumle ud-krem">
+  <p data-ud="satir">[[İşletmeyi anlatan tek cümle]]</p>
+</section>
+
+<!-- HİZMETLER: hizmetler ya da ürünler. 2 ile 6 satır; 6'dan fazlası LİSTE'ye gider. Açık bölüm.
+     Her satır: ad (en çok 4 kelime) + kısa bilgi (fiyat, süre; yoksa span'i sil) + açıklama (en çok 25 kelime).
+     Fotoğraf: HER hizmetin kendi fotoğrafı varsa section'a ud-hizmetler--foto ekle ve her article'ın başına figure koy.
+       Bir hizmetin bile fotoğrafı yoksa: ud-hizmetler--foto sınıfını ve bütün figure bloklarını sil (yarısı fotoğraflı liste kurulmaz). -->
+<section class="ud-hizmetler ud-hizmetler--foto ud-krem" id="[[id]]">
+  <h2 data-ud="satir">[[Bölüm başlığı: 2-5 kelime]]</h2>
+  <article class="ud-hizmet">
+    <figure data-ud="perde"><img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" loading="lazy" alt="[[Fotoğrafta görünen]]"></figure>
+    <h3>[[Hizmet ya da ürün]]</h3>
+    <div class="ud-hizmet__bilgi"><span>[[Fiyat ya da kısa bilgi]]</span><p>[[Açıklama]]</p></div>
+  </article>
+  <article class="ud-hizmet">
+    <figure data-ud="perde"><img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" loading="lazy" alt="[[Fotoğrafta görünen]]"></figure>
+    <h3>[[Hizmet ya da ürün]]</h3>
+    <div class="ud-hizmet__bilgi"><span>[[Fiyat ya da kısa bilgi]]</span><p>[[Açıklama]]</p></div>
+  </article>
+</section>
+
+<!-- ARA ŞERİT + SÜTUNLAR: hikâye, hakkımızda, neden biz. Yeşil bölüm.
+     Ara şerit: 2 satır, ikisinde de işletme adı (ikinci satır yanki). Arasına en çok 1 fotoğraf; yoksa figure bloğunu sil.
+       Hikâye yoksa ara şeridi de sütunları da sil.
+     Sütunlar: 2 ya da 3 tane, her başlık 1-2 kelime, her paragraf en çok 45 kelime. Metin daha uzunsa cümle sınırından sütunlara bölünür. -->
+<div class="ud-serit" data-ud-koyu>
+  <p class="ud-serit__satir"><span>[[İşletme adı]]</span></p>
+  <figure class="ud-serit__foto ud-serit__foto--sol" data-ud="perde">
+    <img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" loading="lazy" alt="[[Fotoğrafta görünen]]">
+  </figure>
+  <p class="ud-serit__satir ud-serit__satir--yanki" aria-hidden="true"><span>[[İşletme adı]]</span></p>
+</div>
+<section class="ud-sutunlar" id="[[id]]" data-ud-koyu>
+  <div><h3>[[Başlık]]</h3><p>[[Paragraf]]</p></div>
+  <div><h3>[[Başlık]]</h3><p>[[Paragraf]]</p></div>
+  <div><h3>[[Başlık]]</h3><p>[[Paragraf]]</p></div>
+</section>
+
+<!-- SEÇENEKLER: fiyatlar, paketler. 2-5 satır. Fiyat yoksa <strong> silinir. Seçenek yoksa bölümü sil. Açık bölüm.
+     <strong> içine yalnız kısa değer girer (₺950, 180-320 lira): en çok 12 karakter. "Kişi başı", "başlangıç" gibi sözler açıklamaya (p) yazılır. -->
+<section class="ud-bolum ud-krem" id="[[id]]">
+  <h2 data-ud="satir">[[Bölüm başlığı]]</h2>
+  <div>
+    <div class="ud-secenek"><h3>[[Seçenek]]</h3><p>[[Kısa açıklama]]</p><strong>[[Fiyat]]</strong></div>
+    <div class="ud-secenek"><h3>[[Seçenek]]</h3><p>[[Kısa açıklama]]</p><strong>[[Fiyat]]</strong></div>
+  </div>
+</section>
+
+<!-- YORUMLAR: yalnız gerçek müşteri yorumları. 1-4 tane, her biri en çok 40 kelime. Yorum yoksa bölümü sil. Yeşil bölüm. -->
+<section class="ud-sozler" data-ud-koyu>
+  <h2>[[Bölüm başlığı]]</h2>
+  <div class="ud-sozler__izgara" data-ud-sira>
+    <figure data-ud="belir"><blockquote>[[Yorum]]</blockquote><figcaption>[[Kim]]</figcaption></figure>
+    <figure data-ud="belir"><blockquote>[[Yorum]]</blockquote><figcaption>[[Kim]]</figcaption></figure>
+  </div>
+</section>
+
+<!-- LİSTE: saatler, adres, sık sorulanlar, 6'yı aşan hizmetler, formlar. Birden çok kez kullanılabilir. Açık bölüm.
+     Düz satır: ud-satir--duz. Açılır satır: details.ud-satir. Var olan form buraya, sağ sütuna aynen konur. -->
+<section class="ud-bolum ud-krem" id="[[id]]">
+  <div>
+    <h2 data-ud="satir">[[Bölüm başlığı]]</h2>
+    <p class="ud-bolum__not">[[Adres ya da kısa not; yoksa sil]]</p>
+  </div>
+  <div class="ud-liste">
+    <div class="ud-satir ud-satir--duz"><span>[[Ad]]</span><span>[[Değer]]</span></div>
+    <details class="ud-satir"><summary><span>[[Soru ya da başlık]]</span><span>[[Kısa bilgi; yoksa boş bırak]]</span></summary><p>[[Açıklama]]</p></details>
+  </div>
+</section>
+
+<!-- KAPANIŞ: kapanış başlığı (en çok 5 kelime) şerit olarak geçer; altında tek cümle ve ana çağrı. Yeşil bölüm.
+     Başlık iki satıra da AYNEN yazılır: ilki h2, ikincisi yanki satırı (sınıfı ve aria-hidden aynen kalır). Fotoğraf girmez.
+     Tek cümle yoksa p'yi sil. Çağrının hedefi yoksa düğmeyi sil. -->
+<section class="ud-kapanis" data-ud-koyu>
+  <div class="ud-serit">
+    <h2 class="ud-serit__satir"><span>[[Kapanış başlığı]]</span></h2>
+    <p class="ud-serit__satir ud-serit__satir--yanki" aria-hidden="true"><span>[[Kapanış başlığı]]</span></p>
+  </div>
+  <div class="ud-kapanis__alt">
+    <p>[[Tek cümle; yoksa sil]]</p>
+    <a class="ud-dugme" href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a>
+  </div>
+</section>
+</main>
+
+<!-- ALT BİLGİ: üst menüdeki her bağlantı "Sayfalar" sütununda da yer alır -->
+<footer class="ud-alt" data-ud-koyu>
+  <div><p class="ud-alt__ad">[[İşletme adı]]</p></div>
+  <div><h4>Sayfalar</h4><a href="#[[id]]">[[Bölüm]]</a></div>
+  <div><h4>İletişim</h4><a href="[[tel: ya da mailto:]]">[[Telefon ya da e-posta]]</a><span>[[Adres]]</span></div>
+  <div><h4>Saatler</h4><span>[[Saatler]]</span></div>
+  <div class="ud-alt__not"><span>© [[Yıl]] [[İşletme adı]]</span></div>
+</footer>
+
+<!-- TELEFONDA SABİT ÇUBUK: 1 ya da 2 gerçek ulaşım bağlantısı. Yoksa bu bloğu sil. -->
+<nav class="ud-cubuk" aria-label="Hızlı ulaşım"><a href="[[tel:]]">Ara</a><a href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a></nav>
+<script src="ud/lenis.min.js"></script>
+<script src="ud/ud.js"></script>
+</body>
+</html>
