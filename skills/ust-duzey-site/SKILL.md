@@ -45,7 +45,9 @@ Fotoğrafları bul: `fotograflar/`, `images/`, `img/`, `assets/` ve var olan sit
 
 - `index.html` dosyasını ve onun bağlandığı yerel stil ile betik dosyalarını, klasör yollarını bozmadan `eski/` altına kopyala (`css/site.css` ise `eski/css/site.css`).
 - Kopyaların yerinde olduğunu gördükten sonra yenisini yaz.
-- `eski/` klasörü zaten varsa ona dokunma, içine hiçbir şey kopyalama. O, sitenin ilk hâlidir; skill ikinci kez çalıştığında (örneğin başka bir görünüm istendiğinde) üzerine yazılırsa asıl site kaybolur. Bu durumda içerik kaynağın şimdiki `index.html` ile birlikte `eski/index.html` dosyasıdır.
+- `eski/` klasörü zaten varsa önce şimdiki `index.html` dosyasına bak:
+  - Bu skill'in çıktısıysa (içinde `lenis.min.js` ve `ud.js` yükleyen satırlar varsa) `eski/` bu skill'in daha önce aldığı ilk yedektir. Ona dokunma, içine hiçbir şey kopyalama; üzerine yazılırsa asıl site kaybolur. İçerik kaynağın şimdiki `index.html` ile birlikte `eski/index.html` dosyasıdır.
+  - Bu skill'in çıktısı değilse `eski/` kullanıcının kendi klasörüdür. Ona dokunma, içindekileri içerik kaynağı sayma. Yedeği `eski-yedek/` klasörüne al ve aşağıda `eski/` yazan her yerde `eski-yedek/` kullan.
 - Sitede `ud/` adında bir klasör zaten varsa içine bak. İçinde `lenis.min.js` yoksa bu skill'in klasörü değildir: ona dokunma, kit dosyalarını `ud-kit/` klasörüne koy ve sayfadaki dört dosya yolunu da `ud-kit/` olarak yaz.
 - Diğer sayfalara dokunma.
 
@@ -121,7 +123,7 @@ Kısa ve sade, teknik terim kullanmadan, en çok 8 satır:
 
 - Ne yaptığın (tek cümle), hangi görünümü seçtiğin (adıyla, tek cümle) ve siteyi nasıl açacağı: `index.html` dosyasına çift tıklaması yeter.
 - Başka bir görünüm isterse ne yazacağı: örneğin "katman sürümüyle yap".
-- Yükseltmeyse: eski hâlin `eski/` klasöründe durduğu, geri dönmek için oradaki dosyaları ana klasöre geri kopyalamanın yettiği, ve yalnız ana sayfanın yenilendiği (başka sayfalar varsa eski görünümde kalır).
+- Yükseltmeyse: eski hâlin `eski/` klasöründe (yedeği `eski-yedek/` klasörüne aldıysan orada) durduğu, geri dönmek için oradaki dosyaları ana klasöre geri kopyalamanın yettiği, ve yalnız ana sayfanın yenilendiği (başka sayfalar varsa eski görünümde kalır).
 - Eksik fotoğraf varsa hangi fotoğrafları çekmesi gerektiği. Somut yaz: "dükkânın dışarıdan geniş bir fotoğrafı (yatay)", "çalışırken bir fotoğraf", "en çok satan üç ürünün her birinden birer fotoğraf". Altıya tamamlayacak kadar iste.
 - Sıfırdansa: eklemek için beklediğin bilgiler (telefon, adres, saatler, fiyat, yorum).
 - Dosyaları nasıl kopyaladığını, hangi komutun çalışıp çalışmadığını anlatma; kullanıcının işine yaramaz.
