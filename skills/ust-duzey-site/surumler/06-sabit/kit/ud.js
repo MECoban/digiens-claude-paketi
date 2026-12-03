@@ -50,6 +50,8 @@
   /* Başlığı satırlara böl (ekran okuyucu için metin aria-label'da kalır) */
   function satirlaraBol(el) {
     if (el.classList.contains('ud-bolundu')) return;
+    /* İçinde başka öğe olan başlık bölünmez: bölmek o öğeyi siler (bağlantı, betiğin aradığı id). Onun yerine bütün hâlde belirir. */
+    if (el.children.length) { el.setAttribute('data-ud', 'belir'); return; }
     var metin = el.textContent.replace(/\s+/g, ' ').trim(); if (!metin) return;
     el.setAttribute('aria-label', metin);
     var kelimeler = metin.split(' ');

@@ -27,6 +27,8 @@
   /* Başlığı satırlara böl */
   function satirlaraBol(el) {
     if (el.classList.contains('ud-bolundu')) return;
+    /* İçinde eğik yazı dışında öğe olan başlık bölünmez: bölmek o öğeyi siler (bağlantı, betiğin aradığı id). Onun yerine bütün hâlde belirir. */
+    if (el.querySelector('*:not(em):not(i)')) { el.setAttribute('data-ud', 'belir'); return; }
     var metin = el.textContent.replace(/\s+/g, ' ').trim();
     if (!metin) return;
     el.setAttribute('aria-label', metin);

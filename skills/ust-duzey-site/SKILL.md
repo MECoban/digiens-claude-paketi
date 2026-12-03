@@ -43,11 +43,12 @@ Fotoğrafları bul: `fotograflar/`, `images/`, `img/`, `assets/` ve var olan sit
 
 İlk işin budur, hiçbir dosyayı değiştirmeden önce yapılır.
 
-- `index.html` dosyasını ve onun bağlandığı yerel stil ile betik dosyalarını, klasör yollarını bozmadan `eski/` altına kopyala (`css/site.css` ise `eski/css/site.css`).
+- Önce daha önce yedek alınmış mı bak: sitede içinde `yedek-notu.txt` dosyası olan bir klasör varsa (`eski/`, `eski-yedek/` gibi) o, bu skill'in aldığı ilk yedektir, yani sitenin asıl hâlidir. Ona dokunma, yeni yedek alma; üzerine yazılırsa asıl site kaybolur. İçerik kaynağın şimdiki `index.html` ile birlikte o klasördeki `index.html` dosyasıdır.
+- Öyle bir klasör yoksa yedek al. Yedek klasörü sitede henüz olmayan bir klasördür: `eski/`; o varsa `eski-yedek/`; o da varsa `eski-yedek-2/`. Var olan bir klasörün içine asla yedek kopyalama ve o klasördekileri içerik kaynağı sayma: o klasör kullanıcınındır.
+- `index.html` dosyasını ve onun bağlandığı yerel stil ile betik dosyalarını, klasör yollarını bozmadan yedek klasörüne kopyala (`css/site.css` ise `eski/css/site.css`).
+- Yedek klasörüne `yedek-notu.txt` adında bir dosya yaz. İçeriği tek satır: `Bu klasör sitenin yenilenmeden önceki hâlidir. Silmeyin.`
 - Kopyaların yerinde olduğunu gördükten sonra yenisini yaz.
-- `eski/` klasörü zaten varsa önce şimdiki `index.html` dosyasına bak:
-  - Bu skill'in çıktısıysa (içinde `lenis.min.js` ve `ud.js` yükleyen satırlar varsa) `eski/` bu skill'in daha önce aldığı ilk yedektir. Ona dokunma, içine hiçbir şey kopyalama; üzerine yazılırsa asıl site kaybolur. İçerik kaynağın şimdiki `index.html` ile birlikte `eski/index.html` dosyasıdır.
-  - Bu skill'in çıktısı değilse `eski/` kullanıcının kendi klasörüdür. Ona dokunma, içindekileri içerik kaynağı sayma. Yedeği `eski-yedek/` klasörüne al ve aşağıda `eski/` yazan her yerde `eski-yedek/` kullan.
+- Aşağıda `eski/` yazan her yerde kendi yedek klasörünün adını kullan.
 - Sitede `ud/` adında bir klasör zaten varsa içine bak. İçinde `lenis.min.js` yoksa bu skill'in klasörü değildir: ona dokunma, kit dosyalarını `ud-kit/` klasörüne koy ve sayfadaki dört dosya yolunu da `ud-kit/` olarak yaz.
 - Diğer sayfalara dokunma.
 
@@ -123,7 +124,7 @@ Kısa ve sade, teknik terim kullanmadan, en çok 8 satır:
 
 - Ne yaptığın (tek cümle), hangi görünümü seçtiğin (adıyla, tek cümle) ve siteyi nasıl açacağı: `index.html` dosyasına çift tıklaması yeter.
 - Başka bir görünüm isterse ne yazacağı: örneğin "katman sürümüyle yap".
-- Yükseltmeyse: eski hâlin `eski/` klasöründe (yedeği `eski-yedek/` klasörüne aldıysan orada) durduğu, geri dönmek için oradaki dosyaları ana klasöre geri kopyalamanın yettiği, ve yalnız ana sayfanın yenilendiği (başka sayfalar varsa eski görünümde kalır).
+- Yükseltmeyse: eski hâlin hangi klasörde durduğu (yedek klasörünün adını yaz), geri dönmek için oradaki dosyaları ana klasöre geri kopyalamanın yettiği, ve yalnız ana sayfanın yenilendiği (başka sayfalar varsa eski görünümde kalır).
 - Eksik fotoğraf varsa hangi fotoğrafları çekmesi gerektiği. Somut yaz: "dükkânın dışarıdan geniş bir fotoğrafı (yatay)", "çalışırken bir fotoğraf", "en çok satan üç ürünün her birinden birer fotoğraf". Altıya tamamlayacak kadar iste.
 - Sıfırdansa: eklemek için beklediğin bilgiler (telefon, adres, saatler, fiyat, yorum).
 - Dosyaları nasıl kopyaladığını, hangi komutun çalışıp çalışmadığını anlatma; kullanıcının işine yaramaz.
