@@ -44,12 +44,12 @@ Fotoğrafları bul: `fotograflar/`, `images/`, `img/`, `assets/` ve var olan sit
 İlk işin budur, hiçbir dosyayı değiştirmeden önce yapılır.
 
 - Önce daha önce yedek alınmış mı bak: sitede içinde `yedek-notu.txt` dosyası olan bir klasör varsa (`eski/`, `eski-yedek/` gibi) o, bu skill'in aldığı ilk yedektir, yani sitenin asıl hâlidir. Ona dokunma, yeni yedek alma; üzerine yazılırsa asıl site kaybolur. İçerik kaynağın şimdiki `index.html` ile birlikte o klasördeki `index.html` dosyasıdır.
-- Öyle bir klasör yoksa yedek al. Yedek klasörü sitede henüz olmayan bir klasördür: `eski/`; o varsa `eski-yedek/`; o da varsa `eski-yedek-2/`. Var olan bir klasörün içine asla yedek kopyalama ve o klasördekileri içerik kaynağı sayma: o klasör kullanıcınındır.
+- Öyle bir klasör yoksa yedek al. Yedek klasörü sitede henüz olmayan bir klasördür: `eski/`; o varsa `eski-yedek/`; o da varsa `eski-yedek-2/`, `eski-yedek-3/` diye sayıyı artırarak ilk boş ad. Var olan bir klasörün içine asla yedek kopyalama ve o klasördekileri içerik kaynağı sayma: o klasör kullanıcınındır.
 - `index.html` dosyasını ve onun bağlandığı yerel stil ile betik dosyalarını, klasör yollarını bozmadan yedek klasörüne kopyala (`css/site.css` ise `eski/css/site.css`).
 - Yedek klasörüne `yedek-notu.txt` adında bir dosya yaz. İçeriği tek satır: `Bu klasör sitenin yenilenmeden önceki hâlidir. Silmeyin.`
 - Kopyaların yerinde olduğunu gördükten sonra yenisini yaz.
 - Aşağıda `eski/` yazan her yerde kendi yedek klasörünün adını kullan.
-- Sitede `ud/` adında bir klasör zaten varsa içine bak. İçinde `lenis.min.js` yoksa bu skill'in klasörü değildir: ona dokunma, kit dosyalarını `ud-kit/` klasörüne koy ve sayfadaki dört dosya yolunu da `ud-kit/` olarak yaz.
+- Kit klasörü de aynı kurala uyar. Yedeği bu çalıştırmada aldıysan kit dosyaları sitede henüz olmayan bir klasöre konur: `ud/`; o varsa `ud-kit/`; o da varsa `ud-kit-2/` diye sayıyı artırarak ilk boş ad. Var olan bir klasöre kit dosyası kopyalama: içindekiler başka sayfaların kullandığı dosyalar olabilir. Site daha önce yükseltilmişse (işaretli yedek klasörü varsa) şimdiki `index.html` kit dosyalarını hangi klasörden yüklüyorsa o klasör bu skill'indir; yeni kit dosyalarını oraya koy. Sayfadaki dört dosya yolunu kit klasörünün adıyla yaz.
 - Diğer sayfalara dokunma.
 
 ## 2b. Çalışan şeyleri bozma
@@ -113,7 +113,7 @@ Her sürümde geçerli kurallar:
 
 1. `index.html` içinde `[[` ara. Hiç kalmamalı.
 2. Sayfadaki her `src` ve yerel `href` için dosyanın gerçekten var olduğunu doğrula.
-3. `ud/` klasöründe dört kit dosyası var mı ve seçtiğin sürümün dosyaları mı, bak.
+3. Kit klasöründe (`ud/` ya da seçtiğin ad) dört kit dosyası var mı ve seçtiğin sürümün dosyaları mı, bak.
 4. Yükseltmede: `eski/index.html` içindeki görünür metinleri tek tek yeni sayfada ara. Eksik kalan varsa ekle.
 5. Yükseltmede: `eski/index.html` içindeki her `<form>` ve her `<script>` için yeni sayfada karşılığına bak. Bilerek bıraktığın yalnız eski görünüm betiği olmalı.
 6. Sıfırdan: uydurulmuş telefon, fiyat, yorum, yıl var mı bak. Varsa sil.
