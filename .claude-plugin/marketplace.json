@@ -9,8 +9,8 @@
     {
       "name": "digiens-claude-paketi",
       "source": "./",
-      "description": "5 işletme komutu (kaçan müşteri, sabah brifingi, teklif, 7 dişli röntgeni, hafızaya işle) + 14 geliştirme komutu + 12 uzman ajan — Türkçe",
-      "version": "1.0.3",
+      "description": "5 işletme komutu (kaçan müşteri, sabah brifingi, teklif, 7 dişli röntgeni, hafızaya işle) + Üst Düzey Site skill'i (tek cümleyle site) + 14 geliştirme komutu + 12 uzman ajan — Türkçe",
+      "version": "1.1.0",
       "author": {
         "name": "Digiens AI"
       },

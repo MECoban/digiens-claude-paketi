@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[[İşletme adı]] | [[Yer ya da iş]]</title>
+<meta name="description" content="[[Tek cümle tanıtım]]">
+<!-- Bu satır aynen kalır: hareketi açar, 3,5 saniyede kurulamazsa kapatır -->
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ud-js');setTimeout(function(){if(!window.__udHazir)document.documentElement.classList.remove('ud-js')},3500)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap">
+<link rel="stylesheet" href="ud/lenis.css">
+<link rel="stylesheet" href="ud/ud.css">
+</head>
+<body>
+<!-- ÜST ÇUBUK: en çok 4 bağlantı; her biri sayfadaki bir katmanın id değerine gider.
+     ud-ust--koyuda sınıfı aynen kalır (açılış her zaman siyahtır). -->
+<header class="ud-ust ud-ust--koyuda">
+  <a class="ud-ust__ad" href="#ust">[[İşletme adı]]</a>
+  <nav class="ud-ust__menu" aria-label="Sayfa">
+    <a href="#[[id]]">[[Bölüm]]</a><a href="#[[id]]">[[Bölüm]]</a><a href="#[[id]]">[[Bölüm]]</a>
+  </nav>
+  <a class="ud-ust__cagri" href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a>
+</header>
+
+<!-- KATMANLAR (imza an): <main> içinde YALNIZ <section class="ud-katman"> bulunur; araya başka öğe girmez.
+     Her katman ekran boyundadır; kaydırınca sıradaki katman alttan gelip öncekinin üstüne kapanır.
+     - Renk sıradan gelir: 1., 3., 5. katman siyah; 2., 4., 6. beyaz. Renk sınıfı yazılmaz; bir katmanı silince sıra kendiliğinden düzelir.
+     - data-ud-koyu YAZILMAZ: koyu katmanları kit kendisi işaretler.
+     - id her zaman <section class="ud-katman"> üstüne yazılır, içindeki div'e değil.
+     - Her katmanın içinde tek bir <div class="ud-katman__ic ..."> bulunur.
+     - İçerik ekrana sığmazsa katman kendiliğinden uzar, kesilmez. Yine de bir katmana çok şey doldurma: bir dev başlık, bir küçük blok.
+     - Toplam 5 ile 12 katman. -->
+<main id="ust">
+
+<!-- AÇILIŞ. Fotoğraf varsa tam ekran zemin olur (kit üstünü karartır, beyaz yazı okunur).
+     Fotoğraf yoksa: section'dan ud-katman--foto sınıfını ve <figure class="ud-zemin"> satırını sil; siyah zeminde dev başlık kalır. -->
+<section class="ud-katman ud-katman--foto">
+  <div class="ud-katman__ic ud-acilis">
+    <figure class="ud-zemin"><img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" alt="[[Fotoğrafta görünen]]"></figure>
+    <p class="ud-acilis__ust" data-ud="belir" data-ud-acilis>[[Yer ya da kısa bilgi; yoksa bu satırı sil]]</p>
+    <h1 data-ud="satir" data-ud-acilis>[[Ana başlık: en çok 9 kelime]]</h1>
+    <div class="ud-acilis__alt" data-ud-sira>
+      <p class="ud-acilis__aciklama" data-ud="belir" data-ud-acilis>[[Tek cümle açıklama]]</p>
+      <div class="ud-acilis__dugmeler" data-ud="belir" data-ud-acilis>
+        <a class="ud-dugme" href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a>
+        <a class="ud-bag" href="#[[id]]">[[İkinci bağlantı; yoksa sil]]</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEK CÜMLE: işletmeyi anlatan cümle, dev yazıyla. En çok 16 kelime.
+     Alttaki satır hizmetlerin başlığıdır (2-4 kelime); hizmet başlığı yoksa <div class="ud-cumle__alt"> bloğunu sil. -->
+<section class="ud-katman">
+  <div class="ud-katman__ic ud-cumle">
+    <p class="ud-cumle__metin" data-ud="satir">[[İşletmeyi anlatan tek cümle]]</p>
+    <div class="ud-cumle__alt"><h2>[[Hizmetlerin başlığı]]</h2></div>
+  </div>
+</section>
+
+<!-- HİZMET / ÜRÜN KATMANI: her hizmet ayrı bir katmandır; yarısı fotoğraf, yarısı yazı. Bu bloğu hizmet sayısı kadar çoğalt.
+     2 ile 5 katman. 6 ve üstü hizmet varsa: en iyi fotoğraflı 3 tanesi katman olur, kalanı aşağıdaki SEÇENEKLER kalıbıyla tek katmanda listelenir.
+     Ad en çok 4 kelime, açıklama en çok 20 kelime. Fiyat ya da kısa bilgi yoksa <span class="ud-ikili__bilgi"> silinir.
+     Fotoğraf yoksa: <figure> satırını sil ve iç div'e ud-ikili--yazi ekle (class="ud-katman__ic ud-ikili ud-ikili--yazi"); ad dev yazıyla tüm katmanı doldurur.
+     Hizmet katmanlarının ya hepsi fotoğraflı ya hepsi fotoğrafsız olur.
+     Üst menüdeki bağlantının id değeri İLK hizmet katmanına yazılır. -->
+<section class="ud-katman" id="[[id]]">
+  <div class="ud-katman__ic ud-ikili">
+    <figure class="ud-ikili__gorsel"><img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" loading="lazy" alt="[[Fotoğrafta görünen]]"></figure>
+    <div class="ud-ikili__yazi">
+      <h3>[[Hizmet ya da ürün]]</h3>
+      <div class="ud-ikili__alt"><span class="ud-ikili__bilgi">[[Fiyat ya da kısa bilgi]]</span><p>[[En çok 20 kelime]]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HİKÂYE: hakkımızda, neden biz. 2 ya da 3 kısa paragraf; her birinin 1-2 kelimelik başlığı var. Paragraf en çok 30 kelime.
+     Fotoğraf yoksa: <figure> satırını sil, iç div'i class="ud-katman__ic ud-duz" yap ve <div class="ud-ikili__yazi"> sarmalını kaldır
+     (ud-kalemler doğrudan ud-duz içinde kalır); paragraflar katmanı satır satır doldurur. -->
+<section class="ud-katman" id="[[id]]">
+  <div class="ud-katman__ic ud-ikili">
+    <figure class="ud-ikili__gorsel"><img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" loading="lazy" alt="[[Fotoğrafta görünen]]"></figure>
+    <div class="ud-ikili__yazi">
+      <div class="ud-kalemler">
+        <div class="ud-kalem"><h3>[[Başlık]]</h3><p>[[Paragraf]]</p></div>
+        <div class="ud-kalem"><h3>[[Başlık]]</h3><p>[[Paragraf]]</p></div>
+        <div class="ud-kalem"><h3>[[Başlık]]</h3><p>[[Paragraf]]</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇENEKLER: fiyatlar, paketler; 6 ve üstü hizmet varsa katman olmayan hizmetler. Başlık en çok 5 kelime.
+     2 ile 5 satır; fazlası ikinci bir SEÇENEKLER katmanına gider. Fiyat yoksa <strong> silinir. Seçenek yoksa katmanı sil. -->
+<section class="ud-katman" id="[[id]]">
+  <div class="ud-katman__ic ud-duz">
+    <h2>[[Bölüm başlığı]]</h2>
+    <div class="ud-kalemler">
+      <div class="ud-kalem"><h3>[[Seçenek]]</h3><p>[[Kısa açıklama]]</p><strong>[[Fiyat]]</strong></div>
+      <div class="ud-kalem"><h3>[[Seçenek]]</h3><p>[[Kısa açıklama]]</p><strong>[[Fiyat]]</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- YORUMLAR: yalnız gerçek müşteri yorumları. 1 ile 3 tane, her biri en çok 25 kelime. Tek yorum varsa kendiliğinden büyür.
+     Yorum yoksa katmanı sil; yorum uydurma. -->
+<section class="ud-katman">
+  <div class="ud-katman__ic ud-duz">
+    <h2>[[Bölüm başlığı]]</h2>
+    <div class="ud-sozler">
+      <figure><blockquote>[[Yorum]]</blockquote><figcaption>[[Kim]]</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LİSTE: saatler, adres, sık sorulanlar, formlar. Birden çok kez kullanılabilir (her biri ayrı katman).
+     Düz satır: ud-satir--duz. Açılır satır: details.ud-satir. En çok 7 satır; daha fazlası ikinci bir LİSTE katmanına gider.
+     Var olan form sağ sütuna, <div class="ud-liste"> yerine aynen konur. -->
+<section class="ud-katman" id="[[id]]">
+  <div class="ud-katman__ic ud-duz ud-duz--iki">
+    <div>
+      <h2>[[Bölüm başlığı]]</h2>
+      <p class="ud-duz__not">[[Adres ya da kısa not; yoksa sil]]</p>
+    </div>
+    <div class="ud-liste">
+      <div class="ud-satir ud-satir--duz"><span>[[Ad]]</span><span>[[Değer]]</span></div>
+      <details class="ud-satir"><summary><span>[[Soru ya da başlık]]</span><span>[[Kısa bilgi; yoksa boş bırak]]</span></summary><p>[[Açıklama]]</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KAPANIŞ: son katman. Tek başlık (en çok 5 kelime) ve ana çağrı. Çağrının hedefi yoksa düğmeyi sil.
+     Fotoğraf yoksa: section'dan ud-katman--foto sınıfını ve <figure class="ud-zemin"> satırını sil. -->
+<section class="ud-katman ud-katman--foto">
+  <div class="ud-katman__ic ud-kapanis">
+    <figure class="ud-zemin"><img src="[[fotoğraf]]" width="[[en]]" height="[[boy]]" loading="lazy" alt="[[Fotoğrafta görünen]]"></figure>
+    <h2 data-ud="satir">[[Kapanış başlığı]]</h2>
+    <p>[[Tek cümle; yoksa sil]]</p>
+    <a class="ud-dugme" href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a>
+  </div>
+</section>
+</main>
+
+<!-- ALT BİLGİ: üst menüdeki her bağlantı "Sayfalar" sütununda da yer alır. data-ud-koyu burada aynen kalır. -->
+<footer class="ud-alt" data-ud-koyu>
+  <div><p class="ud-alt__ad">[[İşletme adı]]</p></div>
+  <div><h4>Sayfalar</h4><a href="#[[id]]">[[Bölüm]]</a></div>
+  <div><h4>İletişim</h4><a href="[[tel: ya da mailto:]]">[[Telefon ya da e-posta]]</a><span>[[Adres]]</span></div>
+  <div><h4>Saatler</h4><span>[[Saatler]]</span></div>
+  <div class="ud-alt__not"><span>© [[Yıl]] [[İşletme adı]]</span></div>
+</footer>
+
+<!-- TELEFONDA SABİT ÇUBUK: 1 ya da 2 gerçek ulaşım bağlantısı. Yoksa bu bloğu sil. -->
+<nav class="ud-cubuk" aria-label="Hızlı ulaşım"><a href="[[tel:]]">Ara</a><a href="[[Ana çağrının gerçek hedefi]]">[[Ana çağrı]]</a></nav>
+<script src="ud/lenis.min.js"></script>
+<script src="ud/ud.js"></script>
+</body>
+</html>

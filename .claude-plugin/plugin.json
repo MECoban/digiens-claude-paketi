@@ -1,8 +1,8 @@
 {
   "name": "digiens-claude-paketi",
   "displayName": "Digiens Claude Paketi",
-  "version": "1.0.3",
-  "description": "Türkçe işletme paketi: 5 işletme komutu + 14 geliştirme komutu + 12 uzman ajan — girişimciler ve işletme sahipleri için",
+  "version": "1.1.0",
+  "description": "Türkçe işletme paketi: 5 işletme komutu + Üst Düzey Site skill'i + 14 geliştirme komutu + 12 uzman ajan — girişimciler ve işletme sahipleri için",
   "author": {
     "name": "Digiens AI"
   },

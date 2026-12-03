@@ -39,6 +39,18 @@ Komutlar bir şeye dokunmadan önce kapsamını sana sorar — ekran gerçek kul
 | `/teklif-hazirla` | İşletme bilgin ve şablonunla dakikada tutarlı teklif TASLAĞI (metin; tasarımlı PDF değil) |
 | `/hafizaya-isle` | Oturumdaki düzeltmelerini kalıcılaştırır — dijital çalışanın seninle birlikte ustalaşır |
 
+### 🌐 Üst Düzey Site (skill)
+Tek cümleyle site kurar ya da var olan siteni yükseltir. Komut ezberlemek gerekmez; ne istediğini yazman yeter:
+
+- Sıfırdan: çalışma klasörüne işletmeni anlatan bir not ve varsa fotoğraflarını koy, **"Lokantam için site yap"** yaz.
+- Yükseltme: sitenin klasöründe **"Sitemi üst düzeye çıkar"** yaz. Eski hâli `eski/` klasöründe saklanır, metinlerin ve formların aynen kalır.
+
+İçinde on ayrı görünüm var; her birinde sayfa kaydırıldıkça başka bir hareket olur (yana kayan galeri, üst üste kapanan bölümler, kelime kelime koyulaşan paragraf...). Claude işletmene ve fotoğraf sayına uyanı seçer; sen ad da söyleyebilirsin ("tünel sürümüyle yap"). Çıktı düz HTML'dir, `index.html` dosyasına çift tıklayınca açılır.
+
+On görünümün canlı örnekleri: [ust-duzey-site-ornekler.vercel.app](https://ust-duzey-site-ornekler.vercel.app/)
+
+> Fotoğraf sonucu belirler. Fotoğrafsız da kurulur ama sade kalır; 5-6 iyi fotoğrafla asıl hâlini alır. Claude eksik fotoğrafları sonunda sana söyler.
+
 ### 🤖 Uzman Ajanlar (12)
 **İşletme:** `donusum-denetcisi` — siteni müşteri gözüyle inceler, satış engellerini işletme diliyle raporlar.
 **Mimari & planlama:** `sistem-mimari` · `backend-mimari` · `frontend-mimari` · `gereksinim-analisti` · `teknoloji-secici`
